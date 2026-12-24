@@ -8,9 +8,12 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#070710;color:#fff}
 a{text-decoration:none}
-.top{position:fixed;top:0;right:0;left:0;background:rgba(7,7,16,.9);display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:100;border-bottom:1px solid #222}
-.logo{font-weight:900;font-size:20px}.logo span{color:#00d4ff}
-.top a{color:#fff;font-size:14px;margin:0 8px}
+.top{position:fixed;top:0;right:0;left:0;background:#070710;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:100;border-bottom:1px solid #222}
+.logo{font-weight:900;font-size:20px;white-space:nowrap}.logo span{color:#00d4ff}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a{color:#fff;font-size:14px;padding:8px 10px;border-radius:20px;white-space:nowrap}
+.nav a.active{background:#00d4ff;color:#000;font-weight:800}
+.nav a.contact-btn{background:#fff;color:#000;font-weight:800}
 .hero{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:110px 20px 50px;background:radial-gradient(circle at 50% 0%,#1a1a3a 0%,#070710 60%)}
 .profile-img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #00d4ff;box-shadow:0 0 30px rgba(0,212,255,.4);margin-bottom:18px}
 .badge{background:#1a2a3a;border:1px solid #00d4ff;color:#00d4ff;padding:7px 16px;border-radius:30px;font-size:13px}
@@ -20,24 +23,23 @@ a{text-decoration:none}
 .btn{background:#00d4ff;color:#000;padding:14px 28px;border-radius:30px;font-weight:800}
 .btn2{background:#fff;color:#000;padding:14px 28px;border-radius:30px;font-weight:800}
 section{max-width:1000px;margin:auto;padding:50px 20px}
-h2{font-size:28px;margin-bottom:8px}h2 span{color:#00d4ff}.sub{color:#999;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
-.card{background:#12121f;border:1px solid #222;border-radius:20px;padding:12px;cursor:pointer}
-.card h3{margin:12px 10px 4px}.card p{color:#bbb;line-height:1.8;font-size:15px}
-.skills{display:flex;flex-wrap:wrap;gap:10px}.skills span{background:#1a1a2a;border:1px solid #333;padding:10px 16px;border-radius:25px;font-size:14px}
+h2{font-size:28px;margin-bottom:8px;text-align:center}h2 span{color:#00d4ff}.sub{color:#999;margin-bottom:25px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}.nav a{font-size:13px;padding:7px 8px}}
+.card{background:#12121f;border:1px solid #222;border-radius:20px;padding:25px;text-align:right}
+.card h3{margin-bottom:10px}.card p{color:#bbb;line-height:1.8;font-size:15px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.skills span{background:#1a1a2a;border:1px solid #333;padding:10px 16px;border-radius:25px;font-size:14px}
 .contact{background:#12121f;border-radius:24px;padding:35px;text-align:center}
 footer{text-align:center;padding:30px;color:#777;font-size:13px;border-top:1px solid #222}
-.app-img{width:100%;border-radius:16px;object-fit:cover;display:block}
-.app-badge{display:inline-block;background:#00d4ff;color:#000;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800;margin:10px}
+.work-img{width:100%;border-radius:20px;display:block;cursor:pointer;border:1px solid #222}
 .modal{display:none;position:fixed;z-index:200;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);justify-content:center;align-items:center;flex-direction:column;padding:15px}
 .modal.open{display:flex}
-.modal img{max-width:95%;max-height:85vh;border-radius:16px;object-fit:contain}
+.modal img{max-width:95%;max-height:80vh;border-radius:16px;object-fit:contain}
 .modal .close{position:absolute;top:18px;left:20px;font-size:32px;color:#fff;cursor:pointer;background:#222;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .modal .m-btn{margin-top:18px;background:#00d4ff;color:#000;padding:13px 26px;border-radius:30px;font-weight:800}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">M<span>.</span> AL-SAIDI</div><div><a href="#works">أعمالي</a><a href="#services">خدماتي</a><a href="https://www.instagram.com/o_r1234" target="_blank">تواصل</a></div></div>
+<div class="top"><div class="logo">M<span>.</span> AL-SAIDI</div><div class="nav"><a href="#works" class="active">أعمالي</a><a href="#services">خدماتي</a><a href="https://www.instagram.com/o_r1234" target="_blank" class="contact-btn">تواصل</a></div></div>
 <div class="hero">
 <img src="Messenger_creation_1501275318636795.jpeg" alt="Mohammed Al-Saidi" class="profile-img">
 <div class="badge">متاح للعمل والمشاريع</div>
@@ -46,12 +48,12 @@ footer{text-align:center;padding:30px;color:#777;font-size:13px;border-top:1px s
 <div class="btns"><a class="btn" href="#works">استعرض أعمالي</a><a class="btn2" href="https://www.instagram.com/o_r1234" target="_blank">تواصل معي</a></div>
 </div>
 
-<section id="works"><h2>أعمالي</h2><p class="sub">اضغط على أي صورة لعرضها بشكل كامل.</p><div class="grid">
-<div class="card" onclick="openImg('Messenger_creation_1198081342567553.jpeg')"><img src="Messenger_creation_1198081342567553.jpeg" class="app-img" alt="لهجتنا"><span class="app-badge">اضغط لعرض الصورة</span></div>
-<div class="card" onclick="openImg('dayouni_small.jpg.jpeg')"><img src="dayouni_small.jpg.jpeg" class="app-img" alt="ديوني"><span class="app-badge">اضغط لعرض الصورة</span></div>
+<section id="works"><h2>أعمالي</h2><p class="sub">اضغط على أي صورة لعرضها بشكل كامل</p><div class="grid">
+<img src="Messenger_creation_1198081342567553.jpeg" class="work-img" alt="لهجتنا" onclick="openImg('Messenger_creation_1198081342567553.jpeg')">
+<img src="dayouni_small.jpg.jpeg" class="work-img" alt="ديوني" onclick="openImg('dayouni_small.jpg.jpeg')">
 </div></section>
 
-<section id="services"><h2>خدماتي <span>الاحترافية</span></h2><p class="sub">حلول رقمية متكاملة، بجودة عالية واهتمام بأدق التفاصيل.</p><div class="grid"><div class="card" style="cursor:default"><h3>تطوير تطبيقات أندرويد</h3><p>بناء تطبيقات متكاملة، من الفكرة الأولى وحتى النشر على متجر Google Play، مع أداء سريع وتجربة استخدام سهلة.</p></div><div class="card" style="cursor:default"><h3>تطوير المواقع الإلكترونية</h3><p>تصميم وتطوير مواقع سريعة ومتجاوبة مع جميع الأجهزة، تعكس هوية مشروعك بشكل احترافي أمام عملائك.</p></div><div class="card" style="cursor:default"><h3>تصميم واجهات المستخدم</h3><p>تصميم واجهات نظيفة وعصرية، تركز على سهولة الاستخدام وتجعل تجربة الزائر أكثر وضوحاً وراحة.</p></div><div class="card" style="cursor:default"><h3>تحويل الأفكار إلى منتجات</h3><p>أرافقك في جميع مراحل المشروع، من دراسة الفكرة إلى إطلاق المنتج النهائي بنجاح.</p></div></div></section>
+<section id="services"><h2>خدماتي <span>الاحترافية</span></h2><p class="sub">حلول رقمية متكاملة، بجودة عالية واهتمام بأدق التفاصيل.</p><div class="grid"><div class="card"><h3>تطوير تطبيقات أندرويد</h3><p>بناء تطبيقات متكاملة، من الفكرة الأولى وحتى النشر على متجر Google Play، مع أداء سريع وتجربة استخدام سهلة.</p></div><div class="card"><h3>تطوير المواقع الإلكترونية</h3><p>تصميم وتطوير مواقع سريعة ومتجاوبة مع جميع الأجهزة، تعكس هوية مشروعك بشكل احترافي أمام عملائك.</p></div><div class="card"><h3>تصميم واجهات المستخدم</h3><p>تصميم واجهات نظيفة وعصرية، تركز على سهولة الاستخدام وتجعل تجربة الزائر أكثر وضوحاً وراحة.</p></div><div class="card"><h3>تحويل الأفكار إلى منتجات</h3><p>أرافقك في جميع مراحل المشروع، من دراسة الفكرة إلى إطلاق المنتج النهائي بنجاح.</p></div></div></section>
 <section id="skills"><h2>المهارات <span>التقنية</span></h2><div class="skills" style="margin-top:20px"><span>تطوير تطبيقات أندرويد</span><span>HTML / CSS / JavaScript</span><span>تصميم واجهات المستخدم</span><span>تحويل الأفكار إلى منتجات</span><span>حل المشكلات التقنية</span></div></section>
 <section id="contact"><div class="contact"><h2>هل لديك فكرة مشروع؟</h2><p style="color:#bbb;margin:12px 0 22px">تواصل معي الآن، وسنعمل معاً على تحويل فكرتك إلى منتج رقمي حقيقي.</p><div class="btns"><a class="btn" href="https://www.instagram.com/o_r1234" target="_blank">انستغرام @o_r1234</a></div></div></section>
 <footer>© 2026 Mohammed Al-Saidi - جميع الحقوق محفوظة | صُنع بإتقان في العراق</footer>
